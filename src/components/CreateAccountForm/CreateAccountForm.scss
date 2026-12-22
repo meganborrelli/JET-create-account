@@ -1,0 +1,86 @@
+
+.create-account-form {
+  width: 100%;
+  max-width: 32.625rem;
+  margin: 0 auto;
+
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin-bottom: 1.5rem;
+
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+    }
+
+    input {
+      background-color: white;
+      border: 1px solid grey;
+      border-radius: 10px;
+      width: 100%;
+      color: black;
+      min-height: 3rem;
+      padding: 0.75rem;
+      box-sizing: border-box;
+    }
+  }
+
+  .password-label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+
+    label {
+      margin-bottom: 0;
+    }
+  }
+
+  .password-counter {
+    font-size: 0.875rem;
+  }
+
+  .password-input-wrapper {
+    position: relative;
+    width: 100%;
+
+    input {
+      padding-right: 3rem;
+    }
+  }
+
+  .password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 0.75rem;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.25rem;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+
+    img {
+      display: block;
+      width: 1.25rem;
+      height: 1.25rem;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 2px;
+    }
+  }
+
+  .form-error {
+    display: block;
+    margin-top: 6px;
+    font-size: 13px;
+    color: #d32f2f;
+  }
+}
