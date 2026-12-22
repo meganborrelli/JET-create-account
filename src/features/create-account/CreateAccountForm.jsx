@@ -82,7 +82,7 @@ function CreateAccountForm() {
         <div className="create-account-form__password-label-row">
           <label htmlFor="password">Password</label>
           <span className="create-account-form__password-counter">
-            {password.length}
+            {password.length}/24
           </span>
         </div>
 
@@ -91,6 +91,7 @@ function CreateAccountForm() {
             id="password"
             type={showPassword ? 'text' : 'password'}
             value={password}
+            maxLength={24}
             onChange={(event) => setPassword(event.target.value)}
             aria-invalid={Boolean(errors.password)}
             aria-describedby={
