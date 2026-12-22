@@ -4,7 +4,7 @@
   max-width: 32.625rem;
   margin: 0 auto;
 
-  .form-field {
+  &__field {
     display: flex;
     flex-direction: column;
     width: 100%;
@@ -14,21 +14,22 @@
       display: block;
       margin-bottom: 0.5rem;
       font-weight: 700;
+      color: var(--color-black);
     }
 
     input {
-      background-color: white;
+      background-color: var(--color-white);
       border: 1px solid grey;
-      border-radius: 10px;
+      border-radius: 0.625rem;
       width: 100%;
-      color: black;
+      color: var(--color-black);
       min-height: 3rem;
       padding: 0.75rem;
       box-sizing: border-box;
     }
   }
 
-  .password-label-row {
+  &__password-label-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -39,11 +40,11 @@
     }
   }
 
-  .password-counter {
+  &__password-counter {
     font-size: 0.875rem;
   }
 
-  .password-input-wrapper {
+  &__password-wrapper {
     position: relative;
     width: 100%;
 
@@ -52,7 +53,7 @@
     }
   }
 
-  .password-toggle {
+  &__password-toggle {
     position: absolute;
     top: 50%;
     right: 0.75rem;
@@ -72,15 +73,20 @@
     }
 
     &:focus-visible {
-      outline: 2px solid var(--color-primary);
+      outline: 2px solid var(--primary-orange);
       outline-offset: 2px;
     }
   }
 
-  .form-error {
+  &__error {
     display: block;
-    margin-top: 6px;
-    font-size: 13px;
-    color: #d32f2f;
+    margin-top: 0.5rem;
+    font-size: 0.8125rem;
+    color: var(--color-danger-red);
+  }
+
+  &__button {
+    display: block;
+    margin-left: auto;
   }
 }

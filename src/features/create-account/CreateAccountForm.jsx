@@ -44,7 +44,7 @@ function CreateAccountForm() {
 
   return (
     <form className="create-account-form" onSubmit={handleSubmit}>
-      <div className="form-field">
+      <div className="create-account-form__field">
         <label htmlFor="name">Name</label>
         <input
           id="name"
@@ -55,13 +55,13 @@ function CreateAccountForm() {
           aria-describedby={errors.name ? 'name-error' : undefined}
         />
         {errors.name && (
-          <span id="name-error" className="form-error">
+          <span id="name-error" className="create-account-form__error">
             {errors.name}
           </span>
         )}
       </div>
 
-      <div className="form-field">
+      <div className="create-account-form__field">
         <label htmlFor="email">Email</label>
         <input
           id="email"
@@ -72,31 +72,35 @@ function CreateAccountForm() {
           aria-describedby={errors.email ? 'email-error' : undefined}
         />
         {errors.email && (
-          <span id="email-error" className="form-error">
+          <span id="email-error" className="create-account-form__error">
             {errors.email}
           </span>
         )}
       </div>
 
-      <div className="form-field">
-        <div className="password-label-row">
+      <div className="create-account-form__field">
+        <div className="create-account-form__password-label-row">
           <label htmlFor="password">Password</label>
-          <span className="password-counter">
+          <span className="create-account-form__password-counter">
             {password.length}
           </span>
         </div>
 
-        <div className="password-input-wrapper">
+        <div className="create-account-form__password-wrapper">
           <input
             id="password"
             type={showPassword ? 'text' : 'password'}
             value={password}
             onChange={(event) => setPassword(event.target.value)}
+            aria-invalid={Boolean(errors.password)}
+            aria-describedby={
+              errors.password ? 'password-error' : undefined
+            }
           />
 
           <button
             type="button"
-            className="password-toggle"
+            className="create-account-form__password-toggle"
             onClick={() => setShowPassword(!showPassword)}
             aria-label={showPassword ? 'Hide password' : 'Show password'}
           >
@@ -105,13 +109,13 @@ function CreateAccountForm() {
         </div>
 
         {errors.password && (
-          <span id="password-error" className="form-error">
+          <span id="password-error" className="create-account-form__error">
             {errors.password}
           </span>
         )}
       </div>
 
-      <button type="submit" className="create-account-button">
+      <button type="submit" className="create-account-form__button btn-primary">
         Create account
       </button>
     </form>

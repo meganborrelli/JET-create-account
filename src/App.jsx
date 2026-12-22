@@ -1,6 +1,7 @@
+
 import Header from './layout/Header/Header';
 import Footer from './layout/Footer/Footer';
-import CreateAccountForm from './components/CreateAccountForm/CreateAccountForm';
+import CreateAccount from './features/create-account/CreateAccount';
 import './App.scss';
 
 function App() {
@@ -8,22 +9,22 @@ function App() {
     <>
       <Header />
 
-      <main>
-        <section className="create-account-section">
+      <main className="app-main">
+        <section className="app-create-account">
 
-          <div className="mobile-food-image">
+          <div className="app-create-account__mobile-image">
             <img
               src="/assets/images/image-narrow.png"
               alt=""
             />
           </div>
 
-          <div id="center">
+          <div className="app-create-account__content">
             <h1>Create Account</h1>
-            <CreateAccountForm />
+            <CreateAccount />
           </div>
 
-          <div className="desktop-food-image">
+          <div className="app-create-account__desktop-image">
             <img
               src="/assets/images/food.png"
               alt=""
