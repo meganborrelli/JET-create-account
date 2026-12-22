@@ -19,8 +19,8 @@
     flex-direction: column;
     justify-content: center;
     width: 100%;
-    max-width: 522px;
-    margin: 0 auto;
+    max-width: 580px;
+    margin: 3rem auto;
   }
 
   &__desktop-image {
@@ -60,6 +60,7 @@
     gap: 24px;
     padding: 0 20px 32px;
     min-height: auto;
+    background-color: var(--color-white);
 
     &__mobile-image {
       display: block;
@@ -67,8 +68,8 @@
 
       img {
         display: block;
-        width: 100%;
         height: auto;
+        justify-self: center;
       }
     }
 
@@ -79,9 +80,11 @@
     &__content {
       max-width: 100%;
       padding: 0;
+      margin: 1rem auto;
 
       h1 {
         margin-bottom: 24px;
+        text-align: center;
       }
     }
   }

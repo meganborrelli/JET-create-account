@@ -1,0 +1,22 @@
+.create-account {
+  &__disclaimer {
+    font-size: 0.75rem;
+    line-height: 1.5;
+  }
+
+  &__existing-customer {
+    padding-bottom: 0.5rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .create-account {
+    &__existing-customer {
+      text-align: center;
+    }
+
+    &__disclaimer {
+      text-align: center;
+    }
+  }
+}

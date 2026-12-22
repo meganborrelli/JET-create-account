@@ -12,22 +12,21 @@ function App() {
       <main className="app-main">
         <section className="app-create-account">
 
-          <div className="app-create-account__mobile-image">
-            <img
-              src="/assets/images/image-narrow.png"
-              alt=""
-            />
-          </div>
-
           <div className="app-create-account__content">
             <h1>Create Account</h1>
+            <div className="app-create-account__mobile-image">
+              <img
+                src="/assets/images/image-narrow.png"
+                alt="Take out food"
+              />
+            </div>
             <CreateAccount />
           </div>
 
           <div className="app-create-account__desktop-image">
             <img
               src="/assets/images/food.png"
-              alt=""
+              alt="Take out food"
             />
           </div>
 

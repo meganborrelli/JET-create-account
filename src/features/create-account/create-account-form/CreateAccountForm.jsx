@@ -104,8 +104,9 @@ function CreateAccountForm() {
             className="create-account-form__password-toggle"
             onClick={() => setShowPassword(!showPassword)}
             aria-label={showPassword ? 'Hide password' : 'Show password'}
+            aria-pressed={showPassword}
           >
-            <img src="/assets/icons/EyeOn.svg" alt="" />
+            <img src="/assets/icons/eye.svg" alt="Password show/hide" />
           </button>
         </div>
 
