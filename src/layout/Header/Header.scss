@@ -5,21 +5,19 @@
   min-height: 60px;
   padding: 0 14px;
   background-color: var(--color-white);
-}
 
-.site-header__logo {
-  display: inline-flex;
-  align-items: center;
-}
+  &__logo {
+    display: inline-flex;
+    align-items: center;
 
-.site-header__logo img {
-  display: block;
-  width: 128px;
-  height: auto;
-}
+    img {
+      display: block;
+      width: 128px;
+      height: auto;
+    }
+  }
 
-@media (max-width: 767px) {
-  .site-header {
+  @media (max-width: 767px) {
     justify-content: center;
     border-bottom: 1px solid var(--border-light-grey);
   }
