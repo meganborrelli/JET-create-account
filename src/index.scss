@@ -19,7 +19,7 @@
 
   --sans: 'JETSans', sans-serif;
 
-  font: 18px/145% var(--sans);
+  font: 16px/1.45 var(--sans);
   letter-spacing: 0.18px;
 
   @media (max-width: 1024px) {
@@ -60,7 +60,6 @@ body {
 
 body {
   min-height: 100vh;
-  background: var(--bg);
 }
 
 #root {
@@ -100,7 +99,7 @@ button {
   border-radius: 1.25rem;
   padding: 12px 24px;
   font-weight: 400;
-  font-size: 1.25rem;
+  font-size: 1rem;
   cursor: pointer;
 
   &:hover {

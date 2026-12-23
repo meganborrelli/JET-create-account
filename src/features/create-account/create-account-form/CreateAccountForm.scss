@@ -1,56 +1,9 @@
-
 .create-account-form {
   width: 100%;
-  max-width: 32.625rem;
-  margin: 0 auto;
-
-  &__field {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    margin-bottom: 0.75rem;
-
-    label {
-      display: block;
-      margin-bottom: 0.5rem;
-      font-weight: 700;
-      color: var(--color-black);
-    }
-
-    input {
-      background-color: var(--color-white);
-      border: 1px solid grey;
-      border-radius: 0.625rem;
-      width: 100%;
-      color: var(--color-black);
-      min-height: 3rem;
-      padding: 0.75rem;
-      box-sizing: border-box;
-    }
-  }
-
-  &__password-label-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 0.5rem;
-
-    label {
-      margin-bottom: 0;
-    }
-  }
+  max-width: 34rem;
 
   &__password-counter {
     font-size: 0.875rem;
-  }
-
-  &__password-wrapper {
-    position: relative;
-    width: 100%;
-
-    input {
-      padding-right: 3rem;
-    }
   }
 
   &__password-toggle {
@@ -73,16 +26,9 @@
     }
 
     &:focus-visible {
-      outline: 2px solid var(--primary-orange);
+      outline: 2px solid var(--color-primary-orange);
       outline-offset: 2px;
     }
-  }
-
-  &__error {
-    display: block;
-    margin-top: 0.5rem;
-    font-size: 0.8125rem;
-    color: var(--color-danger-red);
   }
 
   &__button {
@@ -92,13 +38,10 @@
 }
 
 @media (max-width: 767px) {
-  .create-account-form  {
-    padding-bottom: 1.5rem;
-    border-bottom: 1px solid var(--border-light-grey);
-
+  .create-account-form {
     &__button {
       width: 100%;
-      margin: 0 auto;
+      margin: 0;
       text-align: center;
     }
   }

@@ -38,28 +38,28 @@ describe('CreateAccountForm', () => {
   });
 
   it('updates the password character counter as the user types', async () => {
-		const user = userEvent.setup();
+    const user = userEvent.setup();
 
-		render(<CreateAccountForm />);
+    render(<CreateAccountForm />);
 
-		const passwordInput = screen.getByLabelText('Password', { exact: true });
+    const passwordInput = screen.getByLabelText('Password', { exact: true });
 
-		expect(screen.getByText('0/24')).toBeInTheDocument();
+    expect(screen.getByText('0/24')).toBeInTheDocument();
 
-		await user.type(passwordInput, 'password');
+    await user.type(passwordInput, 'password');
 
-		expect(screen.getByText('8/24')).toBeInTheDocument();
-	});
+    expect(screen.getByText('8/24')).toBeInTheDocument();
+  });
 
-	it('displays validation errors when the required fields are empty', async () => {
-		const user = userEvent.setup();
+  it('displays validation errors when the required fields are empty', async () => {
+    const user = userEvent.setup();
 
-		render(<CreateAccountForm />);
+    render(<CreateAccountForm />);
 
-		await user.click(screen.getByRole('button', { name: /create account/i }));
+    await user.click(screen.getByRole('button', { name: /create account/i }));
 
-		expect(screen.getByText('Please enter your name')).toBeInTheDocument();
-		expect(screen.getByText('Please enter your email address')).toBeInTheDocument();
-		expect(screen.getByText('Please enter a password')).toBeInTheDocument();
-	});
+    expect(screen.getByText('Please enter your name')).toBeInTheDocument();
+    expect(screen.getByText('Please enter your email address')).toBeInTheDocument();
+    expect(screen.getByText('Please enter a password')).toBeInTheDocument();
+  });
 });

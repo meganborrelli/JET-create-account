@@ -1,5 +1,6 @@
 
 import { useState } from 'react';
+import FormField from '../../../components/FormField';
 import './CreateAccountForm.scss';
 
 function CreateAccountForm() {
@@ -10,28 +11,55 @@ function CreateAccountForm() {
   const [showPassword, setShowPassword] = useState(false);
   const [errors, setErrors] = useState({});
 
+  const validateField = (field, value) => {
+    if (field === 'name') {
+      return value.trim() ? '' : 'Please enter your name';
+    }
+
+    if (field === 'email') {
+      if (!value.trim()) {
+        return 'Please enter your email address';
+      }
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+        return 'Please enter a valid email address';
+      }
+    }
+
+    if (field === 'password') {
+      if (!value) {
+        return 'Please enter a password';
+      }
+
+      if (value.length < 8) {
+        return 'Password must be at least 8 characters';
+      }
+    }
+
+    return '';
+  };
+
+  const handleFieldChange = (field, value, setValue) => {
+    setValue(value);
+
+    if (errors[field]) {
+      setErrors((currentErrors) => ({
+        ...currentErrors,
+        [field]: validateField(field, value),
+      }));
+    }
+  };
+
   const validateForm = () => {
-    const newErrors = {};
-
-    if (!name.trim()) {
-      newErrors.name = 'Please enter your name';
-    }
-
-    if (!email.trim()) {
-      newErrors.email = 'Please enter your email address';
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      newErrors.email = 'Please enter a valid email address';
-    }
-
-    if (!password) {
-      newErrors.password = 'Please enter a password';
-    } else if (password.length < 8) {
-      newErrors.password = 'Password must be at least 8 characters';
-    }
+    const newErrors = {
+      name: validateField('name', name),
+      email: validateField('email', email),
+      password: validateField('password', password),
+    };
 
     setErrors(newErrors);
 
-    return Object.keys(newErrors).length === 0;
+    return Object.values(newErrors).every((error) => !error);
   };
 
   const handleSubmit = (event) => {
@@ -44,78 +72,56 @@ function CreateAccountForm() {
 
   return (
     <form className="create-account-form" onSubmit={handleSubmit}>
-      <div className="create-account-form__field">
-        <label htmlFor="name">Name</label>
-        <input
-          id="name"
-          type="text"
-          value={name}
-          onChange={(event) => setName(event.target.value)}
-          aria-invalid={Boolean(errors.name)}
-          aria-describedby={errors.name ? 'name-error' : undefined}
-        />
-        {errors.name && (
-          <span id="name-error" className="create-account-form__error">
-            {errors.name}
-          </span>
-        )}
-      </div>
+      <FormField
+        id="name"
+        label="Name"
+        value={name}
+        autoComplete="name"
+        onChange={(event) =>
+          handleFieldChange('name', event.target.value, setName)
+        }
+        error={errors.name}
+      />
 
-      <div className="create-account-form__field">
-        <label htmlFor="email">Email</label>
-        <input
-          id="email"
-          type="email"
-          value={email}
-          onChange={(event) => setEmail(event.target.value)}
-          aria-invalid={Boolean(errors.email)}
-          aria-describedby={errors.email ? 'email-error' : undefined}
-        />
-        {errors.email && (
-          <span id="email-error" className="create-account-form__error">
-            {errors.email}
-          </span>
-        )}
-      </div>
+      <FormField
+        id="email"
+        label="Email"
+        type="email"
+        value={email}
+        autoComplete="email"
+        onChange={(event) =>
+          handleFieldChange('email', event.target.value, setEmail)
+        }
+        error={errors.email}
+      />
 
-      <div className="create-account-form__field">
-        <div className="create-account-form__password-label-row">
-          <label htmlFor="password">Password</label>
-          <span className="create-account-form__password-counter">
-            {password.length}/24
-          </span>
-        </div>
-
-        <div className="create-account-form__password-wrapper">
-          <input
-            id="password"
-            type={showPassword ? 'text' : 'password'}
-            value={password}
-            maxLength={24}
-            onChange={(event) => setPassword(event.target.value)}
-            aria-invalid={Boolean(errors.password)}
-            aria-describedby={
-              errors.password ? 'password-error' : undefined
-            }
-          />
-
+      <FormField
+        id="password"
+        label="Password"
+        type={showPassword ? 'text' : 'password'}
+        value={password}
+        autoComplete="new-password"
+        onChange={(event) =>
+          handleFieldChange('password', event.target.value, setPassword)
+        }
+        error={errors.password}
+        maxLength={24}
+        inputAction={
           <button
             type="button"
             className="create-account-form__password-toggle"
-            onClick={() => setShowPassword(!showPassword)}
+            onClick={() => setShowPassword((current) => !current)}
             aria-label={showPassword ? 'Hide password' : 'Show password'}
             aria-pressed={showPassword}
           >
-            <img src="/assets/icons/eye.svg" alt="Password show/hide" />
+            <img src="/assets/icons/eye.svg" alt="" />
           </button>
-        </div>
-
-        {errors.password && (
-          <span id="password-error" className="create-account-form__error">
-            {errors.password}
-          </span>
-        )}
-      </div>
+        }
+      >
+        <span className="create-account-form__password-counter">
+          {password.length}/24
+        </span>
+      </FormField>
 
       <button type="submit" className="create-account-form__button btn-primary">
         Create account
